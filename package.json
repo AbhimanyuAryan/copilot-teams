@@ -1,0 +1,58 @@
+{
+  "name": "copilot-teams",
+  "version": "0.1.0",
+  "description": "Orchestrate teams of GitHub Copilot CLI agent sessions working in parallel",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "copilot-teams": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun build src/cli.ts --target=node --outfile=dist/cli.js --external @github/copilot-sdk --external chalk --external commander --external zod",
+    "start": "bun run src/cli.ts",
+    "dev": "bun --watch run src/cli.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "copilot",
+    "github-copilot",
+    "agent",
+    "agent-teams",
+    "ai",
+    "cli",
+    "multi-agent",
+    "orchestration",
+    "copilot-sdk"
+  ],
+  "author": "Aryan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbhimanyuAryan/copilot-teams.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AbhimanyuAryan/copilot-teams/issues"
+  },
+  "homepage": "https://github.com/AbhimanyuAryan/copilot-teams#readme",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^22.0.0",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@github/copilot-sdk": "^0.1.25",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "zod": "^4.3.6"
+  }
+}
