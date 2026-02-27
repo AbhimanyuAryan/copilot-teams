@@ -205,12 +205,8 @@ export class Orchestrator {
     const teammateLogger = new SessionLogger(name, color);
     teammateLogger.attachToSession(session);
 
-    // Stream teammate output to the lead terminal with colored prefix
-    session.on("assistant.message_delta" as any, (event: any) => {
-      if (event?.data?.deltaContent) {
-        process.stdout.write(color(`[${name}] `) + event.data.deltaContent);
-      }
-    });
+    // Animation-first mode: suppress token streaming spam from teammates.
+    // SessionLogger shows live activity (thinking/tool execution) instead.
 
     // Listen for teammate idle events
     session.on("session.idle", () => {
