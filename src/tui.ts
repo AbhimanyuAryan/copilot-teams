@@ -16,10 +16,12 @@ export class TUI {
   }
 
   async start(): Promise<void> {
-    // Subscribe to lead assistant messages for streaming output
-    this.orchestrator.onLeadEvent("assistant.message_delta", (event: any) => {
-      if (event?.data?.deltaContent) {
-        process.stdout.write(event.data.deltaContent);
+    // Animation-first mode: avoid token-by-token output spam.
+    // Show only final assistant messages while SessionLogger handles activity animations.
+    this.orchestrator.onLeadEvent("assistant.message", (event: any) => {
+      const content = event?.data?.content;
+      if (content) {
+        console.log(`\n${content}`);
       }
     });
 
